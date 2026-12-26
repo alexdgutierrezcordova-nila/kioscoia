@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="KioscoIA">
+  <path d="M18 40h84v42a12 12 0 0 1-12 12H56L36 112V94h-6a12 12 0 0 1-12-12z" fill="#0F223D"/>
+  <g fill="#34D399"><rect x="35" y="67" width="7" height="11" rx="3.5"/><rect x="46" y="61" width="7" height="23" rx="3.5"/><rect x="57" y="65" width="7" height="15" rx="3.5"/><rect x="68" y="59" width="7" height="27" rx="3.5"/><rect x="79" y="67" width="7" height="11" rx="3.5"/></g>
+  <path d="M22 10h76l12 32a10 9 0 0 1-20 0 10 9 0 0 1-20 0 10 9 0 0 1-20 0 10 9 0 0 1-20 0 10 9 0 0 1-20 0z" fill="#F59E0B"/>
+  <path d="M37.2 10h15.2L50 42a10 9 0 0 1-20 0zM67.6 10h15.2L90 42a10 9 0 0 1-20 0z" fill="#FFF3D6"/>
+</svg>

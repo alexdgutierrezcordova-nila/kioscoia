@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KioscoIA · Prototipo interactivo</title>
+<meta name="description" content="Prototipo de KioscoIA: registra ventas por voz o texto, controla el stock y cierra la caja de una tienda.">
+<link rel="icon" href="assets/logo-icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><img src="assets/logo-icono.svg" alt="" width="40" height="40"><span class="nombre">Kiosco<b>IA</b></span></div>
+  <p class="lema">Tu tienda en orden, con solo contarlo.</p>
+  <button id="reiniciar" class="btn-suave" type="button">Reiniciar demo</button>
+</header>
+
+<nav class="pestanas" aria-label="Secciones">
+  <button type="button" data-vista="chat" aria-pressed="true">Chat</button>
+  <button type="button" data-vista="caja" aria-pressed="false">Caja</button>
+  <button type="button" data-vista="stock" aria-pressed="false">Stock <span class="globo" id="globo-stock" hidden></span></button>
+  <button type="button" data-vista="lista" aria-pressed="false">Compras <span class="globo" id="globo-lista" hidden></span></button>
+</nav>
+
+<main data-activa="chat">
+  <section class="chat" data-panel="chat" aria-label="Chat con KioscoIA">
+    <div class="chat-cab"><img src="assets/logo-icono.svg" alt="" width="36" height="36"><div><strong>KioscoIA</strong><small>Asistente de Tienda Demo</small></div><time id="reloj">10:15</time></div>
+    <div id="mensajes" class="mensajes" role="log" aria-live="polite" tabindex="0"></div>
+    <div id="sugerencias" class="sugerencias" aria-label="Mensajes de ejemplo"></div>
+    <form id="form" class="entrada" autocomplete="off">
+      <input id="texto" type="text" maxlength="160" placeholder="Escribe lo que vendiste" aria-label="Mensaje para KioscoIA">
+      <button id="mic" type="button" class="mic" aria-label="Dictar por voz" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm7-4a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.9V21a1 1 0 0 0 2 0v-3.1A7 7 0 0 0 19 11z"/></svg></button>
+      <button type="submit" class="enviar" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5V10l11 2-11 2z"/></svg></button>
+    </form>
+  </section>
+
+  <div class="tablero">
+    <section class="panel caja" data-panel="caja" aria-labelledby="t-caja">
+      <div class="panel-cab"><h2 id="t-caja">Caja de hoy</h2><button id="cerrar-dia" class="btn-oscuro" type="button">Simular cierre de las 21h00</button></div>
+      <p class="total"><span id="c-total">$0,00</span><small id="c-ventas">0 ventas</small></p>
+      <div class="reparto" id="reparto" aria-hidden="true"></div>
+      <dl class="cifras">
+        <div><dt><i class="p-ef"></i>Efectivo</dt><dd id="c-ef"></dd></div>
+        <div><dt><i class="p-tr"></i>Transferencia</dt><dd id="c-tr"></dd></div>
+        <div><dt><i class="p-qr"></i>QR</dt><dd id="c-qr"></dd></div>
+        <div><dt>Costo de lo vendido</dt><dd id="c-costo"></dd></div>
+        <div class="gan"><dt>Ganancia estimada</dt><dd id="c-gan"></dd></div>
+      </dl>
+      <p class="nota">Ventas menos costo de la mercadería. No incluye arriendo, luz ni otros gastos.</p>
+    </section>
+    <section class="panel" data-panel="lista" aria-labelledby="t-lista">
+      <div class="panel-cab"><h2 id="t-lista">Lista de compras</h2></div>
+      <ul id="lista" class="lista"></ul>
+    </section>
+    <section class="panel ancho" data-panel="stock" aria-labelledby="t-stock">
+      <div class="panel-cab"><h2 id="t-stock">Stock de 10 productos clave</h2></div>
+      <ul id="stock" class="stock"></ul>
+    </section>
+  </div>
+</main>
+<footer>Prototipo académico con datos de ejemplo. Simula la conversación; no está conectado a WhatsApp ni a bancos. El dictado usa el reconocimiento de voz del navegador.</footer>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
